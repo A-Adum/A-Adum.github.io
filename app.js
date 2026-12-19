@@ -28,7 +28,9 @@ const packs=[
 ["Good game","✓",0,["GG, that was a journey.","My therapist will hear about this.","What a game. See you next queue."]]]}
 ];
 const wheel = document.getElementById('wheel'), channel=document.getElementById('channel'), msg=document.getElementById('selected-message'), variants=document.getElementById('variant-count'), line=document.getElementById('chat-line'), who=document.querySelector('.chat-who'), tabs=[...document.querySelectorAll('.tab')];
-let current=0, selected=0, holding=false, lastVariant=new Map();
+let current=0, selected=0, holding=false, lastVariant=new Map(), sentTimer=0;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const swapIn=(el,dy=5)=>{if(motion)el.animate([{opacity:0,transform:`translateY(${dy}px)`},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.75,.2,1)'});};
 const chanName=['ALL','TEAM','PARTY'], chanColor=['#ffbe82','#75bcff','#c9a9ff'];
 const point=(r,a)=>[50+r*Math.sin(a),50-r*Math.cos(a)];
 function sectorClip(i){
@@ -44,6 +46,7 @@ function selection(i){
  channel.textContent=chanName[slot[2]]+' CHAT';channel.style.color=chanColor[slot[2]];
  msg.textContent=slot[0]+'!'; if(slot[0].endsWith('!')||slot[0].endsWith('?'))msg.textContent=slot[0];
  variants.textContent=slot[3].length+' variants';
+ swapIn(msg);swapIn(channel,-4);
 }
 function setWheel(n){
  current=n;selected=0;
@@ -51,7 +54,7 @@ function setWheel(n){
  wheel.querySelectorAll('.sector').forEach(el=>el.remove());
  packs[n].slots.forEach((slot,i)=>{
   const el=document.createElement('button');el.type='button';el.className='sector';el.title=slot[0];el.setAttribute('aria-label',slot[0]+', '+chanName[slot[2]]+' chat');
-  el.style.setProperty('--segment',sectorClip(i));
+  el.style.setProperty('--segment',sectorClip(i));el.style.setProperty('--i',i);
   const [x,y]=point(34.3,i*Math.PI/4);el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');
   const label=document.createElement('span');label.className='sector-label';
   const icon=document.createElement('i');icon.setAttribute('aria-hidden','true');icon.textContent=slot[1];
@@ -65,6 +68,9 @@ function send(){
  const slot=packs[current].slots[selected], key=current+':'+selected, prev=lastVariant.get(key);
  const choices=slot[3].map((_,i)=>i).filter(i=>i!==prev);const chosen=choices[Math.floor(Math.random()*choices.length)];
  lastVariant.set(key,chosen);who.textContent='['+chanName[slot[2]]+'] You:';who.style.color=chanColor[slot[2]];line.textContent=slot[3][chosen];
+ swapIn(line,8);
+ const bottom=document.querySelector('.demo-bottom');wheel.classList.add('sent');bottom.classList.add('flash');
+ clearTimeout(sentTimer);sentTimer=setTimeout(()=>{wheel.classList.remove('sent');bottom.classList.remove('flash');},450);
 }
 tabs.forEach(btn=>btn.addEventListener('click',()=>setWheel(Number(btn.dataset.wheel))));
 document.getElementById('send').addEventListener('click',send);document.getElementById('clear').addEventListener('click',()=>{who.textContent='[PREVIEW]';who.style.color='#91a5be';line.textContent='Choose a sector to preview a message.';});
@@ -91,3 +97,17 @@ packs.forEach((pack,i)=>{
  actions.append(a,b);card.append(type,h,p,quote,actions);grid.append(card);
 });
 setWheel(0);
+const topbar=document.querySelector('.topbar');
+const onScroll=()=>topbar.classList.toggle('scrolled',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(motion&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;io.unobserve(el);el.classList.add('in');
+  // Drop reveal classes once settled so hover transitions run without the stagger delay.
+  const settle=ev=>{if(ev.target!==el||ev.propertyName!=='transform')return;el.removeEventListener('transitionend',settle);el.classList.remove('reveal','in');el.style.removeProperty('--d');};
+  el.addEventListener('transitionend',settle);
+ }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ const groups=['.trust-strip>div','.section-intro','.feature','.pack-card','.pack-note','.steps article','.faq-layout>div:first-child','.faq details','.cta-inner','.footer>*'];
+ groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--d',(i%6)*.08+'s');io.observe(el);}));
+}
