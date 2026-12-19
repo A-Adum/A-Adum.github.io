@@ -1,0 +1,101 @@
+{
+  "kind": "chatter.pack",
+  "version": 1,
+  "name": "Callouts",
+  "variantMode": 1,
+  "wheels": [
+    {
+      "name": "Callouts",
+      "slots": [
+        {
+          "id": 1,
+          "name": "I've got it",
+          "messages": [
+            "I've got it!",
+            "I'll take the next touch.",
+            "Mine, I've got this."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 2,
+          "name": "Defending",
+          "messages": [
+            "I'm staying back.",
+            "I'll cover net.",
+            "I'm third man, go for it."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 3,
+          "name": "Need boost",
+          "messages": [
+            "Grabbing boost.",
+            "Running on fumes.",
+            "Zero boost, rotating."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 4,
+          "name": "Take the shot",
+          "messages": [
+            "It's all yours!",
+            "You've got the shot.",
+            "Take it, I'm behind you."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 5,
+          "name": "Centering",
+          "messages": [
+            "Passing mid.",
+            "Centering it for you.",
+            "Ball coming across!"
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 6,
+          "name": "Faking",
+          "messages": [
+            "Faking this.",
+            "Letting it go past me.",
+            "I'm selling the fake."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 7,
+          "name": "Rotating back",
+          "messages": [
+            "Rotating back.",
+            "Heading back to net.",
+            "Resetting defense."
+          ],
+          "channel": 1,
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "name": "All yours",
+          "messages": [
+            "All yours.",
+            "Go ahead, I'll cover.",
+            "You take it."
+          ],
+          "channel": 1,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

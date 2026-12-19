@@ -1,0 +1,101 @@
+{
+  "kind": "chatter.pack",
+  "version": 1,
+  "name": "Good vibes",
+  "variantMode": 1,
+  "wheels": [
+    {
+      "name": "Good vibes",
+      "slots": [
+        {
+          "id": 1,
+          "name": "Great shot",
+          "messages": [
+            "That shot was beautiful!",
+            "Absolutely cooked that shot.",
+            "What a finish!"
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 2,
+          "name": "What a save",
+          "messages": [
+            "That save was unreal!",
+            "Goalkeeping masterclass.",
+            "How did you save that?"
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 3,
+          "name": "Great pass",
+          "messages": [
+            "That pass deserved a replay.",
+            "What a dime!",
+            "That setup was perfect."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 4,
+          "name": "No worries",
+          "messages": [
+            "No worries, we got this.",
+            "All good, keep playing.",
+            "Mistakes happen."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 5,
+          "name": "My bad",
+          "messages": [
+            "That's on me.",
+            "My bad, resetting.",
+            "I owe you one."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 6,
+          "name": "Nice play",
+          "messages": [
+            "That was clean!",
+            "Beautiful play.",
+            "Respect that play."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 7,
+          "name": "Good game",
+          "messages": [
+            "GG, well played!",
+            "That was a fun game.",
+            "Good game everyone!"
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "name": "Let's go",
+          "messages": [
+            "LET'S GO!",
+            "That's the energy!",
+            "We're on a roll!"
+          ],
+          "channel": 0,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

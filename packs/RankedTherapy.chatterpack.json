@@ -1,0 +1,101 @@
+{
+  "kind": "chatter.pack",
+  "version": 1,
+  "name": "Ranked therapy",
+  "variantMode": 1,
+  "wheels": [
+    {
+      "name": "Ranked therapy",
+      "slots": [
+        {
+          "id": 1,
+          "name": "Calculated",
+          "messages": [
+            "Definitely calculated.",
+            "Just as I planned it. Probably.",
+            "My strategy is classified."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 2,
+          "name": "Whiff",
+          "messages": [
+            "The ball and I have agreed to see other people.",
+            "My car temporarily forgot the laws of physics.",
+            "That was a tactical miss."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 3,
+          "name": "Lag excuse",
+          "messages": [
+            "Blaming the Wi-Fi for that one.",
+            "My ping gave me trust issues.",
+            "The internet has left the chat."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 4,
+          "name": "Desk reset",
+          "messages": [
+            "Time for an emotional support freeplay.",
+            "Mentally rebooting.",
+            "Someone put me in rice."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 5,
+          "name": "Boost economy",
+          "messages": [
+            "Inflation hit the boost pads.",
+            "My boost budget is in shambles.",
+            "Running on positive thoughts."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 6,
+          "name": "Rotation?",
+          "messages": [
+            "Our rotation is interpretive dance.",
+            "GPS recalculating.",
+            "The midfield is a roundabout."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 7,
+          "name": "Almost",
+          "messages": [
+            "Didn't miss, just gave it space.",
+            "The post is my biggest rival.",
+            "One pixel away from greatness."
+          ],
+          "channel": 0,
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "name": "Good game",
+          "messages": [
+            "GG, that was a journey.",
+            "My therapist will hear about this.",
+            "What a game. See you next queue."
+          ],
+          "channel": 0,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
