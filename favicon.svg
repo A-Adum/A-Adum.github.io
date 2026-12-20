@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" role="img">
+  <title>Bindly</title>
+  <rect width="128" height="128" rx="28" fill="#11141C"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" transform="matrix(1 0 -.315 1 16 91)" d="M0 0V-68H53Q74-68 74-51Q74-39 64-34Q75-30 75-19Q75 0 53 0ZM20-53V-41H47Q54-41 54-47T47-53ZM20-27V-15H48Q55-15 55-21T48-27Z"/>
+  <path fill="#FF0033" d="M14 99H89L81 110H11Z"/>
+</svg>
